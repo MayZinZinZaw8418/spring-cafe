@@ -1,0 +1,188 @@
+
+/* ================= GENERAL ================= */
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #faf7ed;
+    font-family: Arial, sans-serif;
+    color: #222222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ================= NAVIGATION ================= */
+
+.navbar {
+    background-color: #2d6b50;
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.navbar-brand:hover {
+    color: white;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-menu a {
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: #e5c99a;
+}
+
+
+/* ================= MENU HEADING ================= */
+
+.menu-heading {
+    padding: 48px 15px;
+}
+
+.menu-heading h1 {
+    color: #2d6b50;
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.menu-heading p {
+    color: #666666;
+    font-size: 16px;
+    margin-bottom: 0;
+}
+
+
+/* ================= MENU SECTION ================= */
+
+.menu-section {
+    padding-bottom: 50px;
+    flex: 1;
+}
+
+
+/* ================= MENU CARDS ================= */
+
+.menu-card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    height: 100%;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ================= MENU IMAGES ================= */
+
+.menu-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+
+/* ================= CARD CONTENT ================= */
+
+.card-body {
+    padding: 18px;
+}
+
+.card-body h4 {
+    font-size: 24px;
+    font-weight: 500;
+    color: #222222;
+    margin-bottom: 10px;
+}
+
+.card-body p {
+    font-size: 16px;
+    color: #666666;
+}
+
+
+/* ================= PRICE ================= */
+
+.card-body .price {
+    color: #2d6b50;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+    background-color: #2d6b50;
+    color: white;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.footer p {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 767px) {
+
+    .navbar .container {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar-brand {
+        font-size: 20px;
+    }
+
+    .nav-menu {
+        gap: 20px;
+    }
+
+    .nav-menu a {
+        font-size: 14px;
+    }
+
+    .menu-heading {
+        padding: 35px 15px;
+    }
+
+    .menu-heading h1 {
+        font-size: 32px;
+    }
+
+    .menu-card img {
+        height: 230px;
+    }
+
+}
