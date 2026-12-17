@@ -306,7 +306,8 @@ function showNotification(message) {
 // Demo only.
 // Connect Firebase later to send orders to staff.
 
-function placeOrder() {
+
+async function placeOrder() {
 
     const tableNumber =
         document.getElementById("table-number").value;
@@ -317,162 +318,92 @@ function placeOrder() {
     const orderMessage =
         document.getElementById("order-message");
 
+    const orderButton =
+        document.getElementById("place-order-btn");
 
-    // Validate Table Number
-
-    if (tableNumber === "") {
-
+    if (!tableNumber) {
         alert("Please select your table number.");
-
-        document.getElementById("table-number").focus();
-
         return;
-
     }
-
-
-    // Validate Cart
 
     if (cart.length === 0) {
-
         alert("Your cart is empty.");
-
         return;
-
     }
 
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
 
-    // Calculate Total Price
-
-    const total = cart.reduce(function(sum, item) {
-
-        return sum + item.price * item.quantity;
-
-    }, 0);
-
-
-    // Calculate Total Items
-
-    const totalQuantity = cart.reduce(function(sum, item) {
-
-        return sum + item.quantity;
-
-    }, 0);
-
-
-    // Generate Order ID
-
-    const orderId = "SC-" + Date.now();
-
-
-    // Create Order Object
+    const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
 
     const order = {
-
-        orderId: orderId,
-
+        orderId: "SC-" + Date.now(),
         table: tableNumber,
-
         items: cart.map(item => ({ ...item })),
-
         totalItems: totalQuantity,
-
         totalPrice: total,
-
         note: orderNote,
-
-        status: "Demo Order",
-
-        date: new Date().toLocaleString()
-
+        status: "New Order"
     };
 
+    const confirmed = confirm(
+        "Table: " + tableNumber +
+        "\nTotal: ฿" + total +
+        "\n\nConfirm your order?"
+    );
 
-    // Create Order Summary
+    if (!confirmed) return;
 
-    let summary = "SPRING CAFE\n";
+    orderButton.disabled = true;
+    orderButton.textContent = "Sending Order...";
 
-    summary += "Order: " + orderId + "\n";
+    try {
 
-    summary += "Table: " + tableNumber + "\n\n";
+        const firebaseId =
+            await window.sendOrderToFirebase(order);
 
+        console.log("Order saved:", firebaseId);
 
-    cart.forEach(function(item) {
+        orderMessage.textContent =
+            "✓ Order placed successfully!\n" +
+            "Order ID: " + order.orderId + "\n" +
+            "Table: " + tableNumber + "\n" +
+            "Total: ฿" + total;
 
-        summary += item.name +
+        cart = [];
 
-                   " x " +
+        document.getElementById("order-note").value = "";
 
-                   item.quantity +
+        updateCart();
 
-                   " = ฿" +
+        showNotification("Order sent successfully!");
 
-                   (item.price * item.quantity) +
+    } catch (error) {
 
-                   "\n";
+        console.error("Order Error:", error);
 
-    });
+        orderMessage.textContent =
+            "Unable to send order. Please try again.";
 
+        alert("Error: " + error.message);
 
-    summary += "\nTotal Items: " + totalQuantity;
+    } finally {
 
-    summary += "\nTotal Price: ฿" + total;
+        orderButton.textContent = "Place Order";
 
-
-    if (orderNote.trim() !== "") {
-
-        summary += "\nNote: " + orderNote;
-
-    }
-
-
-    summary += "\n\nDemo only. Order is not sent to staff.";
-
-    summary += "\nConfirm demo order?";
-
-
-    // Confirm Order
-
-    const confirmed = confirm(summary);
-
-    if (!confirmed) {
-
-        return;
+        orderButton.disabled = cart.length === 0;
 
     }
-
-
-    // Display Order in Browser Console
-
-    console.log("Spring Cafe Order:", order);
-
-
-    // Display Confirmation
-
-    orderMessage.textContent =
-
-        "✓ Demo Order Created!\n" +
-
-        "Order ID: " + orderId + "\n" +
-
-        "Table: " + tableNumber + "\n" +
-
-        "Total: ฿" + total + "\n\n" +
-
-        "Demo only. Not sent to staff.";
-
-
-    // Reset Cart
-
-    cart = [];
-
-    document.getElementById("order-note").value = "";
-
-    updateCart();
-
-    showNotification("Demo order created!");
-
 }
+
+    
+
+
 
 
 // ================= LOAD MENU FROM URL =================
