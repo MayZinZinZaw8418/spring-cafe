@@ -604,10 +604,10 @@
             <!-- Place Order Button -->
             <button class="place-order-btn"
                     id="place-order-btn"
-                    onclick="placeOrder()"
+                    onclick="submitCustomerOrder()"
                     disabled>
 
-                Place Demo Order
+                Place Order
 
             </button>
 
@@ -656,20 +656,45 @@
     </footer>
 
 
-    <!-- JavaScript -->
-   
-<!-- Firebase -->
-<script type="module" src="firebase.js"></script>
+    <!-- ================= SHOPPING CART ================= -->
 
-<!-- Firebase -->
-<script type="module" src="./firebase.js"></script>
+    <script src="./script.js"></script>
 
-<!-- Shopping Cart -->
-<script src="./script.js"></script>
+
+    <!-- ================= FIREBASE CONNECTION ================= -->
+
+    <script type="module" src="./firebase.js"></script>
+
+
+    <!-- ================= CHECK FIREBASE BEFORE ORDER ================= -->
+
+    <script>
+
+        async function submitCustomerOrder() {
+
+            if (typeof window.sendOrderToFirebase !== "function") {
+
+                alert(
+                    "Firebase is not connected yet. " +
+                    "Please refresh the page and try again."
+                );
+
+                return;
+            }
+
+            if (typeof placeOrder !== "function") {
+
+                alert("Order system could not load.");
+
+                return;
+            }
+
+            await placeOrder();
+
+        }
+
+    </script>
 
 </body>
-</html>
-</body>
-</html>
-</body>
+
 </html>
